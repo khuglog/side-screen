@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingHorizontal="12dp"
+    android:paddingVertical="10dp"
+    android:layout_marginBottom="8dp"
+    android:background="@drawable/settings_item_bg">
+
+    <!-- Mode Icon Badge -->
+    <FrameLayout
+        android:layout_width="38dp"
+        android:layout_height="38dp"
+        android:layout_marginEnd="12dp"
+        android:background="@drawable/instruction_bg">
+        <ImageView
+            android:id="@+id/historyModeIcon"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_gravity="center"
+            android:src="@drawable/ic_usb"
+            android:contentDescription="@null"
+            app:tint="@color/brand_primary_bright" />
+    </FrameLayout>
+
+    <!-- Connection Info -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginEnd="8dp">
+
+        <TextView
+            android:id="@+id/historyTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Mac · Display 1"
+            android:textColor="@color/text_primary"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:maxLines="1"
+            android:ellipsize="end" />
+
+        <TextView
+            android:id="@+id/historySubtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="127.0.0.1:54321 · USB-C · Just now"
+            android:textColor="@color/text_secondary"
+            android:textSize="12sp"
+            android:maxLines="1"
+            android:ellipsize="end" />
+    </LinearLayout>
+
+    <!-- Quick Reconnect CTA -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/historyConnectButton"
+        android:layout_width="wrap_content"
+        android:layout_height="40dp"
+        android:minWidth="0dp"
+        android:paddingHorizontal="14dp"
+        android:insetTop="0dp"
+        android:insetBottom="0dp"
+        android:text="Connect"
+        android:textAllCaps="false"
+        android:textSize="12.5sp"
+        android:textStyle="bold"
+        android:textColor="@color/text_primary"
+        app:cornerRadius="10dp"
+        app:backgroundTint="@color/brand_primary" />
+
+    <!-- Remove Entry Button -->
+    <ImageButton
+        android:id="@+id/historyRemoveButton"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginStart="4dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:src="@drawable/ic_close"
+        android:contentDescription="Remove history entry"
+        app:tint="@color/text_muted" />
+</LinearLayout>

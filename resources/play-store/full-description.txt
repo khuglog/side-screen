@@ -1,0 +1,27 @@
+Side Screen turns your Android tablet or phone into an extended display for your Mac — over USB-C or Wi-Fi.
+
+Plug in a USB-C cable or connect over Wi-Fi, and your Android device becomes an extra monitor: drag windows onto it, keep reference material or chat open on the side, listen to Mac system audio, and use touch or stylus input to control macOS directly.
+
+HOW IT WORKS
+• Install the open-source Side Screen host on your Mac (macOS 13 or later, Apple Silicon and Intel) from github.com/khuglog/side-screen
+• Open Side Screen on your Android device
+• USB-C: plug in the cable, choose Display 1/2/3, and tap Connect
+• Wi-Fi: scan the QR code or enter the 8-digit pairing code shown on the Mac; reconnect in one tap from Connection History afterwards
+
+FEATURES
+• Up to 3 simultaneous Android tablets as independent extended displays
+• Mac system audio streaming directly to tablet speakers (48 kHz stereo)
+• Hardware-accelerated H.264/HEVC video decoding for smooth, low-latency streaming
+• Native touch and stylus input back to macOS
+• Portrait or landscape, any phone or tablet size, per-display tablet assignment
+• Resolution and frame-rate controls, HiDPI (Retina 2×) support, Gaming Boost
+• Clean fullscreen display mode — hide all floating overlays for a completely clean screen
+• Single unified open-source edition — all features unlocked, no account, no license, no ads, no analytics
+
+REQUIREMENTS
+• A Mac running macOS 13 Ventura or newer with the Side Screen host app installed
+• Android 8.0 or newer
+• For USB mode: a USB-C data cable. For wireless mode: both devices on the same Wi-Fi network
+
+Author: Hung Nguyen 719 (hungnq719@gmail.com · 0793334555)
+Open source under the MIT license: https://github.com/khuglog/side-screen
