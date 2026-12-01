@@ -7,19 +7,13 @@
     <key>CFBundleIdentifier</key>
     <string>com.sidescreen.app</string>
     <key>CFBundleVersion</key>
-    <string>0.7.0</string>
+    <string>1.0.0</string>
     <key>CFBundleShortVersionString</key>
-    <string>0.7.0</string>
+    <string>1.0.0</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>LSMinimumSystemVersion</key>
     <string>13.0</string>
-    <key>SUFeedURL</key>
-    <string>https://github.com/khuglog/side-screen/releases/latest/download/appcast.xml</string>
-    <key>SUPublicEDKey</key>
-    <string>7bJdS/tTNvOEUEobUTrH7IxJsg/FBZcmSHyzY4ZU97I=</string>
-    <key>SUEnableAutomaticChecks</key>
-    <true/>
     <key>NSHighResolutionCapable</key>
     <true/>
 </dict>

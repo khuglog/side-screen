@@ -261,11 +261,21 @@ class VirtualDisplayManager {
         print("📍 Display position set to (\(x), \(y))")
     }
 
-    private func positionKeys(slotIndex: Int) -> (x: String, y: String, has: String) {
+    private struct PositionKeys {
+        let x: String
+        let y: String
+        let has: String
+    }
+
+    private func positionKeys(slotIndex: Int) -> PositionKeys {
         if slotIndex == 0 {
-            return ("SideScreen_positionX", "SideScreen_positionY", "SideScreen_hasPosition")
+            return PositionKeys(x: "SideScreen_positionX", y: "SideScreen_positionY", has: "SideScreen_hasPosition")
         }
-        return ("SideScreen_positionX_\(slotIndex)", "SideScreen_positionY_\(slotIndex)", "SideScreen_hasPosition_\(slotIndex)")
+        return PositionKeys(
+            x: "SideScreen_positionX_\(slotIndex)",
+            y: "SideScreen_positionY_\(slotIndex)",
+            has: "SideScreen_hasPosition_\(slotIndex)"
+        )
     }
 
     /// Save current display position to UserDefaults

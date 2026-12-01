@@ -70,12 +70,6 @@ jobs:
               <string>13.0</string>
               <key>LSUIElement</key>
               <false/>
-              <key>SUFeedURL</key>
-              <string>https://github.com/khuglog/side-screen/releases/latest/download/appcast.xml</string>
-              <key>SUPublicEDKey</key>
-              <string>7bJdS/tTNvOEUEobUTrH7IxJsg/FBZcmSHyzY4ZU97I=</string>
-              <key>SUEnableAutomaticChecks</key>
-              <true/>
               <key>NSHighResolutionCapable</key>
               <true/>
               <key>NSSupportsAutomaticGraphicsSwitching</key>
@@ -291,16 +285,12 @@ jobs:
             ${{ steps.changelog.outputs.notes }}
 
             ### Downloads
-            | Platform | Get it |
-            |----------|--------|
-            | macOS (Universal) | `SideScreen-${{ steps.version.outputs.version }}-mac-universal.dmg` below |
-            | Android | [Google Play](https://play.google.com/store/apps/details?id=com.sidescreen.app) |
-            | Android without Google Play (Huawei etc.) | `SideScreen-${{ steps.version.outputs.version }}-android.apk` below |
-          # The APK is attached only for devices without Google services (#97); everyone
-          # else installs from Google Play. The AAB stays a workflow artifact for Play Console.
+            | Platform | Download |
+            |----------|----------|
+            | macOS (Universal — Apple Silicon & Intel) | `SideScreen-${{ steps.version.outputs.version }}-mac-universal.dmg` below |
+            | Android (APK) | `SideScreen-${{ steps.version.outputs.version }}-android.apk` below |
           files: |
             artifacts/macos-dmg/*.dmg
-            artifacts/macos-dmg/appcast.xml
             artifacts/android-apk/*.apk
           draft: false
           prerelease: false

@@ -72,13 +72,13 @@ struct DisplaySlotRuntimeStatus: Equatable, Identifiable {
     let id: Int
     var displayCreated: Bool = false
     var clientConnected: Bool = false
-    var connectedDeviceName: String? = nil
+    var connectedDeviceName: String?
     var currentFPS: Double = 0
     var currentBitrate: Double = 0
     var captureMethod: String = "Idle"
-    var pairingCode: String? = nil
+    var pairingCode: String?
     var audioStreaming: Bool = false
-    var lastPinNotice: String? = nil
+    var lastPinNotice: String?
 }
 
 /// Option displayed in the per-display tablet assignment picker.

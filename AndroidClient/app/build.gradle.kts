@@ -8,7 +8,7 @@ val versionParts = appVersion.split(".")
 // Google Play takes each version code once. When a version already uploaded there is
 // built again (1.2.0 was), raise this offset by one instead of renaming the version.
 // Never lower it: later versions must keep getting higher codes.
-val versionCodeOffset = 1
+val versionCodeOffset = 0
 val computedVersionCode =
     versionParts[0].toInt() * 10000 + versionParts[1].toInt() * 100 + versionParts[2].toInt() + versionCodeOffset
 

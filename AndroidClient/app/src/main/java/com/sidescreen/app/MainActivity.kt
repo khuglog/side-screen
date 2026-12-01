@@ -35,7 +35,6 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.constraintlayout.widget.ConstraintSet
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
@@ -308,7 +307,12 @@ class MainActivity : AppCompatActivity() {
 
         styleMenuTile(binding.menuUsb, binding.menuUsbIcon, binding.menuUsbLabel, menu == MainMenu.USB)
         styleMenuTile(binding.menuWifi, binding.menuWifiIcon, binding.menuWifiLabel, menu == MainMenu.WIFI)
-        styleMenuTile(binding.menuControls, binding.menuControlsIcon, binding.menuControlsLabel, menu == MainMenu.CONTROLS)
+        styleMenuTile(
+            binding.menuControls,
+            binding.menuControlsIcon,
+            binding.menuControlsLabel,
+            menu == MainMenu.CONTROLS,
+        )
         styleMenuTile(binding.menuAuthor, binding.menuAuthorIcon, binding.menuAuthorLabel, menu == MainMenu.AUTHOR)
 
         if (menu == MainMenu.WIFI) {
@@ -705,7 +709,8 @@ class MainActivity : AppCompatActivity() {
             val port = 54321 + prefs.selectedDisplaySlot
             showSetupHelpDialog(
                 title = "Mac Host Not Detected",
-                message = "Start Side Screen on your Mac and ensure Display $slot (port $port) is active in USB-C mode.",
+                message =
+                    "Start Side Screen on your Mac and ensure Display $slot (port $port) is active in USB-C mode.",
                 settingsAction = null,
                 actionLabel = null,
             )
@@ -1054,8 +1059,20 @@ class MainActivity : AppCompatActivity() {
 
         when (position) {
             1 -> {
-                constraintSet.connect(buttonId, ConstraintSet.BOTTOM, ConstraintSet.PARENT_ID, ConstraintSet.BOTTOM, marginDp)
-                constraintSet.connect(buttonId, ConstraintSet.START, ConstraintSet.PARENT_ID, ConstraintSet.START, marginDp)
+                constraintSet.connect(
+                    buttonId,
+                    ConstraintSet.BOTTOM,
+                    ConstraintSet.PARENT_ID,
+                    ConstraintSet.BOTTOM,
+                    marginDp,
+                )
+                constraintSet.connect(
+                    buttonId,
+                    ConstraintSet.START,
+                    ConstraintSet.PARENT_ID,
+                    ConstraintSet.START,
+                    marginDp,
+                )
             }
 
             2 -> {
@@ -1065,7 +1082,13 @@ class MainActivity : AppCompatActivity() {
 
             3 -> {
                 constraintSet.connect(buttonId, ConstraintSet.TOP, ConstraintSet.PARENT_ID, ConstraintSet.TOP, marginDp)
-                constraintSet.connect(buttonId, ConstraintSet.START, ConstraintSet.PARENT_ID, ConstraintSet.START, marginDp)
+                constraintSet.connect(
+                    buttonId,
+                    ConstraintSet.START,
+                    ConstraintSet.PARENT_ID,
+                    ConstraintSet.START,
+                    marginDp,
+                )
             }
 
             4 -> {
@@ -1075,7 +1098,13 @@ class MainActivity : AppCompatActivity() {
             }
 
             5 -> {
-                constraintSet.connect(buttonId, ConstraintSet.BOTTOM, ConstraintSet.PARENT_ID, ConstraintSet.BOTTOM, marginDp)
+                constraintSet.connect(
+                    buttonId,
+                    ConstraintSet.BOTTOM,
+                    ConstraintSet.PARENT_ID,
+                    ConstraintSet.BOTTOM,
+                    marginDp,
+                )
                 constraintSet.connect(buttonId, ConstraintSet.START, ConstraintSet.PARENT_ID, ConstraintSet.START, 0)
                 constraintSet.connect(buttonId, ConstraintSet.END, ConstraintSet.PARENT_ID, ConstraintSet.END, 0)
             }
@@ -1083,7 +1112,13 @@ class MainActivity : AppCompatActivity() {
             6 -> {
                 constraintSet.connect(buttonId, ConstraintSet.TOP, ConstraintSet.PARENT_ID, ConstraintSet.TOP, 0)
                 constraintSet.connect(buttonId, ConstraintSet.BOTTOM, ConstraintSet.PARENT_ID, ConstraintSet.BOTTOM, 0)
-                constraintSet.connect(buttonId, ConstraintSet.START, ConstraintSet.PARENT_ID, ConstraintSet.START, marginDp)
+                constraintSet.connect(
+                    buttonId,
+                    ConstraintSet.START,
+                    ConstraintSet.PARENT_ID,
+                    ConstraintSet.START,
+                    marginDp,
+                )
             }
 
             7 -> {
@@ -1093,7 +1128,13 @@ class MainActivity : AppCompatActivity() {
             }
 
             else -> {
-                constraintSet.connect(buttonId, ConstraintSet.BOTTOM, ConstraintSet.PARENT_ID, ConstraintSet.BOTTOM, marginDp)
+                constraintSet.connect(
+                    buttonId,
+                    ConstraintSet.BOTTOM,
+                    ConstraintSet.PARENT_ID,
+                    ConstraintSet.BOTTOM,
+                    marginDp,
+                )
                 constraintSet.connect(buttonId, ConstraintSet.END, ConstraintSet.PARENT_ID, ConstraintSet.END, marginDp)
             }
         }

@@ -15,7 +15,7 @@ private enum BrandColor {
 
 struct FrostedGroupBox<Content: View, Trailing: View>: View {
     let title: String
-    var subtitle: String? = nil
+    var subtitle: String?
     var icon: String?
     @ViewBuilder let content: Content
     @ViewBuilder let trailing: Trailing
@@ -1739,10 +1739,10 @@ private struct SetupNoticeCard: View {
     let title: String
     let message: String
     let actionLabel: String
-    var secondaryActionLabel: String? = nil
-    var secondaryAction: (() -> Void)? = nil
-    var tertiaryActionLabel: String? = nil
-    var tertiaryAction: (() -> Void)? = nil
+    var secondaryActionLabel: String?
+    var secondaryAction: (() -> Void)?
+    var tertiaryActionLabel: String?
+    var tertiaryAction: (() -> Void)?
     let action: () -> Void
 
     var body: some View {
@@ -1940,7 +1940,7 @@ struct ResizeGrip: View {
 struct SidebarItem: View {
     let pane: SettingsPane
     let isSelected: Bool
-    var badge: String? = nil
+    var badge: String?
     let action: () -> Void
     @State private var hovering = false
 
