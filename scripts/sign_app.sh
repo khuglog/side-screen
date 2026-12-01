@@ -13,9 +13,11 @@ ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 ENTITLEMENTS="$ROOT_DIR/MacHost/SideScreen.entitlements"
 
 FLAGS=(--force --options runtime)
-if [ "$IDENTITY" != "-" ]; then
-  FLAGS+=(--timestamp)
-fi
+case "$IDENTITY" in
+  "Developer ID"*|"Apple Distribution"*)
+    FLAGS+=(--timestamp)
+    ;;
+esac
 
 SPARKLE="$APP/Contents/Frameworks/Sparkle.framework"
 if [ -d "$SPARKLE" ]; then

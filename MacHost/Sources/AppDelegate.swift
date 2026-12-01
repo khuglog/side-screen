@@ -121,6 +121,10 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         return true
     }
 
+    func applicationDidBecomeActive(_ notification: Notification) {
+        refreshPermissionsQuietly()
+    }
+
     // MARK: - Known Tablets (for Per-Display Pinning)
 
     func knownTablets() -> [KnownTabletOption] {
@@ -149,6 +153,16 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
     @MainActor
     private func refreshStatusIndicators() {
+        // Keep permission flags live without triggering macOS prompts.
+        let screenCaptureGranted = CGPreflightScreenCaptureAccess()
+        if screenCaptureGranted && !settings.hasScreenRecordingPermission {
+            settings.hasScreenRecordingPermission = true
+        }
+        let accessibilityGranted = AXIsProcessTrusted()
+        if accessibilityGranted != settings.hasAccessibilityPermission {
+            settings.hasAccessibilityPermission = accessibilityGranted
+        }
+
         settings.adbInstalled = StatusDetector.adbInstalled()
         settings.wifiConnected = StatusDetector.wifiReachable()
         settings.listeningAddress = LANAddressResolver.primaryIPv4()
@@ -193,7 +207,13 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
     func refreshPermissions() {
         Task {
-            await checkPermissions()
+            await checkPermissions(requestIfMissing: false, verifyWithScreenCaptureKit: true)
+        }
+    }
+
+    func refreshPermissionsQuietly() {
+        Task {
+            await checkPermissions(requestIfMissing: false, verifyWithScreenCaptureKit: false)
         }
     }
 
@@ -414,14 +434,11 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
     // MARK: - Permissions
 
-    func checkPermissions() async {
+    func checkPermissions(requestIfMissing: Bool = true, verifyWithScreenCaptureKit: Bool = false) async {
         let version = ProcessInfo.processInfo.operatingSystemVersion
         debugLog("checkPermissions — macOS \(version.majorVersion).\(version.minorVersion).\(version.patchVersion)")
 
-        let hasScreenCapture = CGPreflightScreenCaptureAccess()
-        await MainActor.run {
-            settings.hasScreenRecordingPermission = hasScreenCapture
-        }
+        var hasScreenCapture = CGPreflightScreenCaptureAccess()
         if hasScreenCapture {
             debugLog("Screen recording permission granted (CGPreflight)")
             if version.majorVersion >= 26 {
@@ -429,12 +446,32 @@ class AppDelegate: NSObject, NSApplicationDelegate {
                     let content = try await SCShareableContent.excludingDesktopWindows(false, onScreenWindowsOnly: false)
                     debugLog("SCShareableContent verification OK — \(content.displays.count) displays found")
                 } catch {
-                    debugLog("WARNING: CGPreflight OK but SCShareableContent failed on macOS 26: \(error.localizedDescription)")
+                    debugLog("WARNING: CGPreflight OK but SCShareableContent failed on macOS 26+: \(error.localizedDescription)")
                 }
             }
-        } else {
+        } else if verifyWithScreenCaptureKit {
+            // Authoritative check on explicit user refresh (handles macOS 15+/26+ cases where CGPreflight lags behind ScreenCaptureKit).
+            do {
+                let content = try await SCShareableContent.excludingDesktopWindows(false, onScreenWindowsOnly: false)
+                if !content.displays.isEmpty {
+                    hasScreenCapture = true
+                    debugLog("Screen recording verified via SCShareableContent — \(content.displays.count) displays found")
+                }
+            } catch {
+                debugLog("SCShareableContent check denied: \(error.localizedDescription)")
+            }
+        }
+
+        let granted = hasScreenCapture
+        await MainActor.run {
+            settings.hasScreenRecordingPermission = granted
+        }
+
+        if !hasScreenCapture {
             debugLog("Screen recording permission not granted yet")
-            CGRequestScreenCaptureAccess()
+            if requestIfMissing {
+                CGRequestScreenCaptureAccess()
+            }
         }
 
         await checkAccessibilityPermission()

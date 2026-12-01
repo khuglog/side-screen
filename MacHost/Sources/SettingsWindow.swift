@@ -444,8 +444,16 @@ struct SettingsView: View {
                 title: ProcessInfo.processInfo.operatingSystemVersion.majorVersion >= 26
                     ? "Allow Screen & System Audio Recording"
                     : "Allow Screen Recording",
-                message: "macOS needs this permission to create and stream your virtual display and system sound.",
-                actionLabel: "Open Privacy Settings"
+                message: "macOS needs this permission to create and stream your virtual display and system sound. If Side Screen is already toggled ON from a previous install, remove it with “−”, add /Applications/SideScreen.app with “+”, then click Restart App.",
+                actionLabel: "Open Privacy Settings",
+                secondaryActionLabel: "Check Again",
+                secondaryAction: {
+                    (NSApp.delegate as? AppDelegate)?.refreshPermissions()
+                },
+                tertiaryActionLabel: "Restart App",
+                tertiaryAction: {
+                    restartApp()
+                }
             ) {
                 NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture")!)
             }
@@ -1346,8 +1354,12 @@ struct SettingsView: View {
                         icon: "hand.raised.fill",
                         tint: BrandColor.primaryBright,
                         title: "Accessibility Permission Required for Touch",
-                        message: "Streaming works without it, but macOS requires Accessibility permission to simulate clicks and scrolling.",
-                        actionLabel: "Open Accessibility Settings"
+                        message: "Streaming works without it, but macOS requires Accessibility permission to simulate clicks and scrolling. If already toggled ON from a previous install, remove it with “−” and re-add /Applications/SideScreen.app.",
+                        actionLabel: "Open Accessibility Settings",
+                        secondaryActionLabel: "Check Again",
+                        secondaryAction: {
+                            (NSApp.delegate as? AppDelegate)?.refreshPermissionsQuietly()
+                        }
                     ) {
                         NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility")!)
                     }
@@ -1727,6 +1739,10 @@ private struct SetupNoticeCard: View {
     let title: String
     let message: String
     let actionLabel: String
+    var secondaryActionLabel: String? = nil
+    var secondaryAction: (() -> Void)? = nil
+    var tertiaryActionLabel: String? = nil
+    var tertiaryAction: (() -> Void)? = nil
     let action: () -> Void
 
     var body: some View {
@@ -1743,11 +1759,23 @@ private struct SetupNoticeCard: View {
                     .font(.system(size: 12))
                     .foregroundColor(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
-                Button(actionLabel, action: action)
-                    .buttonStyle(.borderedProminent)
-                    .tint(tint == BrandColor.warn ? BrandColor.primary : tint)
-                    .controlSize(.small)
-                    .padding(.top, 2)
+                HStack(spacing: 8) {
+                    Button(actionLabel, action: action)
+                        .buttonStyle(.borderedProminent)
+                        .tint(tint == BrandColor.warn ? BrandColor.primary : tint)
+                        .controlSize(.small)
+                    if let secondaryLabel = secondaryActionLabel, let secondary = secondaryAction {
+                        Button(secondaryLabel, action: secondary)
+                            .buttonStyle(.bordered)
+                            .controlSize(.small)
+                    }
+                    if let tertiaryLabel = tertiaryActionLabel, let tertiary = tertiaryAction {
+                        Button(tertiaryLabel, action: tertiary)
+                            .buttonStyle(.bordered)
+                            .controlSize(.small)
+                    }
+                }
+                .padding(.top, 2)
             }
             Spacer(minLength: 0)
         }
